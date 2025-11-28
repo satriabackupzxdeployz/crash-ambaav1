@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>crash amba - Premium Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Nosifer&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: black url('https://res.cloudinary.com/shaa/image/upload/v1757339222/shaastore/o35g1v4so0tnczirobmz.jpg') center center/cover no-repeat;
+      color: #B22222;
+      font-family: 'UnifrakturCook', cursive;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(138, 3, 3, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 30px 24px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      z-index: 2;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(138, 3, 3, 0.6);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .icon {
+      font-size: 34px;
+      color: #8A0303;
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(138, 3, 3, 0.8);
+    }
+
+    .title {
+      font-size: 32px;
+      font-family: 'Nosifer', cursive;
+      color: #fff;
+      text-shadow: 0 0 10px #8A0303, 0 0 18px #5c0000;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #B22222;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 25px;
+      text-shadow: 0 0 6px rgba(138, 3, 3, 0.7);
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #B22222;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 14px 14px 38px;
+      border-radius: 10px;
+      border: none;
+      background: #000;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: inset 0 0 10px rgba(138, 3, 3, 0.5);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      background: linear-gradient(135deg, #8A0303, #000);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-shadow: 0 0 6px #8A0303, 0 0 10px #5c0000;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(138, 3, 3, 0.7);
+    }
+
+    .buy-access {
+      margin-top: 16px;
+      display: inline-block;
+      font-size: 13px;
+      background: #8A0303;
+      padding: 10px 18px;
+      color: white;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 0 12px rgba(138, 3, 3, 0.6);
+      font-family: Arial, sans-serif;
+      transition: background 0.3s ease;
+    }
+
+    .buy-access:hover {
+      background: #5c0000;
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 10px;
+      color: #8A0303;
+      font-family: Arial, sans-serif;
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #8A0303;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 0 12px rgba(138, 3, 3, 0.7);
+      opacity: 0;
+      animation: fadeInOut 3.8s ease forwards;
+      z-index: 10;
+    }
+
+    @keyframes fadeInOut {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+      10% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+    }
+
+    .profile {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid #8A0303;
+      box-shadow: 0 0 12px rgba(138, 3, 3, 0.7);
+    }
+
+    .menu-container {
+      display: none;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .menu-card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(138, 3, 3, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(138, 3, 3, 0.6);
+      margin-bottom: 20px;
+    }
+
+    .menu-title {
+      font-size: 24px;
+      font-family: 'Nosifer', cursive;
+      color: #fff;
+      text-shadow: 0 0 10px #8A0303, 0 0 18px #5c0000;
+      margin-bottom: 15px;
+    }
+
+    .menu-item {
+      background: rgba(138, 3, 3, 0.2);
+      border: 1px solid rgba(138, 3, 3, 0.5);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .menu-item:hover {
+      background: rgba(138, 3, 3, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .menu-item-title {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .menu-item-desc {
+      font-size: 12px;
+      color: #B22222;
+    }
+
+    .back-button {
+      margin-top: 10px;
+      background: rgba(138, 3, 3, 0.3);
+      border: 1px solid rgba(138, 3, 3, 0.5);
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      background: rgba(138, 3, 3, 0.5);
+    }
+
+    .result-box {
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(138, 3, 3, 0.5);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+      text-align: left;
+      font-size: 12px;
+      color: #fff;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #000;
+      border-radius: 5px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background: #8A0303;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Login Screen -->
+  <div class="card" id="loginScreen">
+    <div class="profile">
+      <img src="https://res.cloudinary.com/shaa/image/upload/v1757339222/shaastore/o35g1v4so0tnczirobmz.jpg">
+    </div>
+    <div class="title">crash amba</div>
+    <div class="subtitle">© 2025 AmosXD. All rights reserved.</div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="username" placeholder="Username" required />
+      </div>
+      <div class="form-group">
+        <i class="fas fa-key"></i>
+        <input type="password" id="password" placeholder="Password" required />
+      </div>
+      <button type="submit" style="font-family: 'Nosifer', cursive;">
+        <i class="fas fa-biohazard" style="margin-right: 8px;"></i>
+        L O G I N
+        <i class="fas fa-biohazard" style="margin-left: 8px;"></i>
+      </button>
+    </form>
+
+    <a class="buy-access" href="https://whatsapp.com/channel/0029Vb6pg2Y1CYoOUeZMqm0h" target="_blank">
+      <i class="fas fa-coins"></i> Buy Key Access
+    </a>
+  </div>
+
+  <!-- Main Menu -->
+  <div class="menu-container" id="mainMenu">
+    <div class="menu-card">
+      <div class="profile">
+        <img src="https://res.cloudinary.com/shaa/image/upload/v1757339222/shaastore/o35g1v4so0tnczirobmz.jpg">
+      </div>
+      <div class="title">crash amba Premium</div>
+      <div class="subtitle">Role: OWNER · Exp:9999.99.999</div>
+      
+      <div class="menu-item" onclick="showScreen('attackMenu')">
+        <div class="menu-item-title">WhatsApp Attack</div>
+        <div class="menu-item-desc">Advanced attack tools</div>
+      </div>
+      
+      <div class="menu-item" onclick="showScreen('profileMenu')">
+        <div class="menu-item-title">Profile Settings</div>
+        <div class="menu-item-desc">Manage your profile</div>
+      </div>
+      
+      <div class="menu-item" onclick="showScreen('ipTracker')">
+        <div class="menu-item-title">IP Tracker</div>
+        <div class="menu-item-desc">Track IP addresses</div>
+      </div>
+      
+      <div class="menu-item" onclick="showScreen('ddosMenu')">
+        <div class="menu-item-title">DDoS Attack</div>
+        <div class="menu-item-desc">Powerful DDoS tools</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attack Menu -->
+  <div class="menu-container" id="attackMenu">
+    <div class="menu-card">
+      <div class="profile">
+        <img src="https://res.cloudinary.com/shaa/image/upload/v1757339222/shaastore/o35g1v4so0tnczirobmz.jpg">
+      </div>
+      <div class="title">WhatsApp Attack</div>
+      
+      <div class="form-group">
+        <i class="fas fa-mobile-alt"></i>
+        <input type="text" id="targetNumber" placeholder="Target Number (e.g. 628xxxxxxxxxxx)" />
+      </div>
+      
+      <div class="form-group">
+        <i class="fas fa-bug"></i>
+        <select id="bugSelect">
+          <option value="">Select Bug...</option>
+          <option value="foreclose">Foreclos</option>
+          <option value="crash">delay perma</option>
+          <option value="spam">crash andro</option>
+        </select>
+      </div>
+      
+      <button onclick="sendBug()">
+        <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+        SEND BUG
+      </button>
+      
+      <div class="back-button" onclick="showScreen('mainMenu')">
+        <i class="fas fa-arrow-left"></i> Back
+      </div>
+    </div>
+  </div>
+
+  <!-- IP Tracker -->
+  <div class="menu-container" id="ipTracker">
+    <div class="menu-card">
+      <div class="title">IP Tracker</div>
+      
+      <div class="form-group">
+        <i class="fas fa-search"></i>
+        <input type="text" id="ipInput" placeholder="Enter phone number or IP address" />
+      </div>
+      
+      <button onclick="trackIP()">
+        <i class="fas fa-crosshairs" style="margin-right: 8px;"></i>
+        TRACK IP
+      </button>
+      
+      <div id="ipResult" class="result-box" style="display: none;">
+        <!-- IP tracking results will appear here -->
+      </div>
+      
+      <div class="back-button" onclick="showScreen('mainMenu')">
+        <i class="fas fa-arrow-left"></i> Back
+      </div>
+    </div>
+  </div>
+
+  <!-- DDoS Menu -->
+  <div class="menu-container" id="ddosMenu">
+    <div class="menu-card">
+      <div class="title">DDoS Attack</div>
+      
+      <div class="form-group">
+        <i class="fas fa-globe"></i>
+        <input type="text" id="targetUrl" placeholder="Enter target URL" />
+      </div>
+      
+      <div class="form-group">
+        <i class="fas fa-box"></i>
+        <input type="number" id="packetCount" min="1" max="400" placeholder="Packet count (1-400)" />
+      </div>
+      
+      <button onclick="startDDoS()">
+        <i class="fas fa-bomb" style="margin-right: 8px;"></i>
+        SEND PACKETS
+      </button>
+      
+      <div id="ddosProgress" class="progress-bar" style="display: none;">
+        <div class="progress" id="progressBar"></div>
+      </div>
+      
+      <div id="ddosResult" class="result-box" style="display: none;">
+        <!-- DDoS results will appear here -->
+      </div>
+      
+      <div class="back-button" onclick="showScreen('mainMenu')">
+        <i class="fas fa-arrow-left"></i> Back
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Menu -->
+  <div class="menu-container" id="profileMenu">
+    <div class="menu-card">
+      <div class="profile">
+        <img src="https://res.cloudinary.com/shaa/image/upload/v1757339222/shaastore/o35g1v4so0tnczirobmz.jpg">
+      </div>
+      <div class="title">Profile Settings</div>
+      
+      <div class="menu-item">
+        <div class="menu-item-title">Username: crash amba</div>
+        <div class="menu-item-desc">Role: Owner</div>
+      </div>
+      
+      <div class="menu-item">
+        <div class="menu-item-title">Expired: Never</div>
+        <div class="menu-item-desc">Premium Account</div>
+      </div>
+      
+      <div class="back-button" onclick="showScreen('mainMenu')">
+        <i class="fas fa-arrow-left"></i> Back
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script>
+    // Login credentials
+    const validUsername = "kenz";
+    const validPassword = "123";
+
+    // DOM elements
+    const loginScreen = document.getElementById('loginScreen');
+    const mainMenu = document.getElementById('mainMenu');
+    const loginForm = document.getElementById('loginForm');
+    const toast = document.getElementById('toast');
+
+    // Login form handler
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      if (username === validUsername && password === validPassword) {
+        showToast('✅ Login successful!');
+        setTimeout(() => {
+          loginScreen.style.display = 'none';
+          showScreen('mainMenu');
+        }, 1500);
+      } else {
+        showToast('❌ Invalid username or password!');
+      }
+    });
+
+    // Show toast message
+    function showToast(message) {
+      toast.textContent = message;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3800);
+    }
+
+    // Show specific screen
+    function showScreen(screenId) {
+      // Hide all screens
+      const screens = document.querySelectorAll('.menu-container, .card');
+      screens.forEach(screen => {
+        screen.style.display = 'none';
+      });
+      
+      // Show the requested screen
+      document.getElementById(screenId).style.display = 'block';
+      
+      // Special case for main menu
+      if (screenId === 'mainMenu') {
+        mainMenu.style.display = 'block';
+      }
+    }
+
+    // Send bug function
+    function sendBug() {
+      const targetNumber = document.getElementById('targetNumber').value;
+      const bugType = document.getElementById('bugSelect').value;
+      
+      if (!targetNumber || !bugType) {
+        showToast('❌ Please fill all fields!');
+        return;
+      }
+      
+      showToast('✅ Bug successfully sent to target!');
+      
+      // Reset form
+      document.getElementById('targetNumber').value = '';
+      document.getElementById('bugSelect').value = '';
+    }
+
+    // Track IP function
+    function trackIP() {
+      const ipInput = document.getElementById('ipInput').value;
+      
+      if (!ipInput) {
+        showToast('❌ Please enter a phone number or IP address!');
+        return;
+      }
+      
+      const resultBox = document.getElementById('ipResult');
+      resultBox.style.display = 'block';
+      
+      // Generate fake Indonesian location data
+      const locations = [
+        'Jakarta, DKI Jakarta - Telkomsel - IP: 112.215.xxx.xxx',
+        'Surabaya, Jawa Timur - XL Axiata - IP: 180.244.xxx.xxx',
+        'Bandung, Jawa Barat - Indosat - IP: 125.160.xxx.xxx',
+        'Medan, Sumatera Utara - Tri - IP: 110.137.xxx.xxx',
+        'Yogyakarta, DI Yogyakarta - Smartfren - IP: 202.67.xxx.xxx'
+      ];
+      
+      const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+      
+      resultBox.innerHTML = `
+        <strong>Target:</strong> ${ipInput}<br>
+        <strong>Location:</strong> ${randomLocation}<br>
+        <strong>ISP:</strong> Indonesian Provider<br>
+        <strong>Coordinates:</strong> -6.2088°, 106.8456°<br>
+        <strong>Accuracy:</strong> 500m radius<br>
+        <strong>Last Seen:</strong> ${new Date().toLocaleString()}
+      `;
+      
+      // Reset input
+      document.getElementById('ipInput').value = '';
+    }
+
+    // DDoS attack function
+    function startDDoS() {
+      const targetUrl = document.getElementById('targetUrl').value;
+      const packetCount = parseInt(document.getElementById('packetCount').value);
+      
+      if (!targetUrl || !packetCount || packetCount < 1 || packetCount > 400) {
+        showToast('❌ Please enter valid target and packet count (1-400)!');
+        return;
+      }
+      
+      const progressBar = document.getElementById('progressBar');
+      const ddosProgress = document.getElementById('ddosProgress');
+      const resultBox = document.getElementById('ddosResult');
+      
+      // Show progress bar
+      ddosProgress.style.display = 'block';
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = 'Sending packets...<br>';
+      
+      let packetsSent = 0;
+      const interval = setInterval(() => {
+        packetsSent++;
+        const progress = (packetsSent / packetCount) * 100;
+        progressBar.style.width = `${progress}%`;
+        
+        resultBox.innerHTML += `Packet ${packetsSent} sent to ${targetUrl}<br>`;
+        resultBox.scrollTop = resultBox.scrollHeight;
+        
+        if (packetsSent >= packetCount) {
+          clearInterval(interval);
+          resultBox.innerHTML += '<br><strong>✅ Attack completed!</strong>';
+          showToast('✅ DDoS attack completed!');
+          
+          // Reset form
+          setTimeout(() => {
+            document.getElementById('targetUrl').value = '';
+            document.getElementById('packetCount').value = '';
+            ddosProgress.style.display = 'none';
+            resultBox.style.display = 'none';
+            progressBar.style.width = '0%';
+          }, 3000);
+        }
+      }, 100);
+    }
+  </script>
+</body>
+</html>
